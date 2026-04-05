@@ -150,8 +150,8 @@
 
     .sticky-scale-grid {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
     }
 
     .scale-pill {
@@ -308,10 +308,38 @@
       font-weight: 600;
     }
 
+    .question.locked {
+      background: #f8f6f3;
+      border-color: #e8ddd2;
+    }
+
+    .question.locked .options {
+      opacity: 0.28;
+      pointer-events: none;
+    }
+
+    .lock-notice {
+      display: none;
+    }
+
+    .question.locked .lock-notice {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.83rem;
+      color: #a07050;
+      font-weight: 600;
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #fff4e8;
+      border-radius: 10px;
+      border: 1px solid #f0d2a5;
+    }
+
     .options {
       display: grid;
-      grid-template-columns: repeat(5, minmax(48px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(7, minmax(36px, 1fr));
+      gap: 6px;
     }
 
     .option input {
@@ -842,8 +870,8 @@
       .badge { font-size: 0.78rem; padding: 6px 9px; }
       .question { padding: 12px; }
       .question p { font-size: 0.96rem; }
-      .options { grid-template-columns: repeat(5, 1fr); gap: 6px; }
-      .option label { min-height: 50px; font-size: 0.98rem; }
+      .options { grid-template-columns: repeat(7, 1fr); gap: 4px; }
+      .option label { min-height: 46px; font-size: 0.88rem; }
       .sticky-progress { top: 8px; padding: 12px 14px; }
       .sticky-scale { top: 120px; padding: 10px; }
       .sticky-scale-title { font-size: 0.8rem; }
@@ -869,7 +897,7 @@
 <body>
   <div class="wrap">
     <section class="hero">
-      <div class="eyebrow">IBMEC • Disciplina Inteligência Emocional e Autogestão • Prof. Ricardo de Faria Barros</div>
+      <div class="eyebrow">Prof. Ricardo de Faria Barros • Psicólogo · Especialista em Gestão de Pessoas e Psicologia Positiva · Mestre em Gestão Social e Trabalho</div>
       <h1>Radar de Inteligência Emocional e Autogestão</h1>
       <p class="lead">
         Uma autoavaliação pedagógica, inspirada em Reuven Bar-On e adaptada pelo professor Ricardo, para ajudar você a observar como anda sua inteligência emocional no trabalho, na liderança, nas relações, nas decisões e na vida em geral. Sem pose, sem floreio corporativo e sem precisar fingir que está tudo ótimo.
@@ -885,12 +913,12 @@
         </div>
         <div class="mini-card">
           <strong>Escala</strong>
-          1 = Quase nunca • 2 = Poucas vezes • 3 = Raramente • 4 = Muitas vezes • 5 = Quase sempre
+          1 = Discordo Totalmente • 2 = Discordo • 3 = Discordo Parcialmente • 4 = Neutro • 5 = Concordo Parcialmente • 6 = Concordo • 7 = Concordo Totalmente
         </div>
       </div>
       <div class="ip-note">
-        <strong>Uso restrito ao contexto da aula.</strong><br>
-        Este material tem finalidade exclusivamente didática e integra o conteúdo da disciplina no IBMEC. Os alunos não devem repassar, publicar, copiar ou redistribuir este instrumento sem autorização expressa do Prof. Ricardo de Faria Barros. O uso é restrito ao contexto da aula e à reflexão individual do estudante.
+        <strong>Propriedade intelectual do autor.</strong><br>
+        Este instrumento foi desenvolvido pelo Prof. Ricardo de Faria Barros para fins pedagógicos e de desenvolvimento pessoal. Sua reprodução, distribuição ou uso comercial sem autorização expressa do autor é vedada. O uso é destinado à reflexão individual e ao contexto autorizado pelo professor.
       </div>
     </section>
 
@@ -907,11 +935,13 @@
     <div class="sticky-scale" aria-label="Legenda fixa da pontuação">
       <div class="sticky-scale-title">Legenda fixa da escala para facilitar sua escolha no celular e no computador</div>
       <div class="sticky-scale-grid">
-        <div class="scale-pill"><strong>1</strong><span>Quase nunca</span></div>
-        <div class="scale-pill"><strong>2</strong><span>Poucas vezes</span></div>
-        <div class="scale-pill"><strong>3</strong><span>Raramente</span></div>
-        <div class="scale-pill"><strong>4</strong><span>Muitas vezes</span></div>
-        <div class="scale-pill"><strong>5</strong><span>Quase sempre</span></div>
+        <div class="scale-pill"><strong>1</strong><span>Discordo Totalmente</span></div>
+        <div class="scale-pill"><strong>2</strong><span>Discordo</span></div>
+        <div class="scale-pill"><strong>3</strong><span>Discordo Parcialmente</span></div>
+        <div class="scale-pill"><strong>4</strong><span>Neutro</span></div>
+        <div class="scale-pill"><strong>5</strong><span>Concordo Parcialmente</span></div>
+        <div class="scale-pill"><strong>6</strong><span>Concordo</span></div>
+        <div class="scale-pill"><strong>7</strong><span>Concordo Totalmente</span></div>
       </div>
     </div>
 
@@ -938,11 +968,13 @@
         <li>qual ficou pedindo mais treino</li>
       </ul>
       <div class="scale">
-        <div class="chip">1 • Quase nunca</div>
-        <div class="chip">2 • Poucas vezes</div>
-        <div class="chip">3 • Raramente</div>
-        <div class="chip">4 • Muitas vezes</div>
-        <div class="chip">5 • Quase sempre</div>
+        <div class="chip">1 • Discordo Totalmente</div>
+        <div class="chip">2 • Discordo</div>
+        <div class="chip">3 • Discordo Parcialmente</div>
+        <div class="chip">4 • Neutro</div>
+        <div class="chip">5 • Concordo Parcialmente</div>
+        <div class="chip">6 • Concordo</div>
+        <div class="chip">7 • Concordo Totalmente</div>
       </div>
     </section>
 
@@ -964,7 +996,7 @@
         <article class="result-card">
           <span class="pill" id="overallPill">Resultado geral</span>
           <h2>Seu retrato emocional do momento</h2>
-          <div class="big-score" id="totalScore">0/360</div>
+          <div class="big-score" id="totalScore">0/504</div>
           <p class="muted" id="overallTitle"></p>
           <p id="overallText"></p>
           <div class="tag-group" id="tagsBox"></div>
@@ -1034,7 +1066,7 @@
         <div id="nextSteps"></div>
         <div class="footer-note">
           <strong>Importante:</strong> esta autoavaliação é um instrumento pedagógico de reflexão e desenvolvimento pessoal, inspirado em dimensões da inteligência emocional e adaptado para uso educacional. Ela não substitui avaliação psicológica, diagnóstico clínico ou processo terapêutico.<br><br>
-          <strong>Propriedade intelectual e uso em aula:</strong> este material pertence ao Prof. Ricardo de Faria Barros e foi preparado para uso exclusivo no contexto da disciplina do IBMEC. Não deve ser repassado, publicado, copiado ou redistribuído sem autorização expressa do professor.
+          <strong>Propriedade intelectual:</strong> este material pertence ao Prof. Ricardo de Faria Barros e foi preparado para uso em contextos educacionais e de desenvolvimento pessoal autorizados pelo autor. Não deve ser repassado, publicado, copiado ou redistribuído sem autorização expressa.
         </div>
       </article>
     </section>
@@ -1159,17 +1191,17 @@
     ];
 
     const overallBands = [
-      { min: 72, max: 144, title: 'Modo sobrevivência', text: 'Talvez você esteja vivendo mais no improviso emocional do que na autogestão. O momento pede cuidado, treino e mais gentileza consigo.', pill: 'care' },
-      { min: 145, max: 216, title: 'Em reorganização', text: 'Você já tem recursos importantes, mas ainda oscila bastante. Há muito potencial, e ele pode crescer com prática e consciência.', pill: 'warn' },
-      { min: 217, max: 288, title: 'Boa base emocional', text: 'Você já demonstra repertório funcional em várias áreas. Há consistência, ainda que algumas dimensões peçam reforço.', pill: 'good' },
-      { min: 289, max: 360, title: 'Boa musculatura emocional', text: 'Você tende a apresentar boa inteligência emocional e autogestão no momento atual. Seu desafio agora é manter, refinar e não se acomodar.', pill: 'top' }
+      { min: 72,  max: 251, title: 'Modo sobrevivência',       text: 'Talvez você esteja vivendo mais no improviso emocional do que na autogestão. O momento pede cuidado, treino e mais gentileza consigo.',                                                               pill: 'care' },
+      { min: 252, max: 359, title: 'Em reorganização',          text: 'Você já tem recursos importantes, mas ainda oscila bastante. Há muito potencial, e ele pode crescer com prática e consciência.',                                                                           pill: 'warn' },
+      { min: 360, max: 431, title: 'Boa base emocional',        text: 'Você já demonstra repertório funcional em várias áreas. Há consistência, ainda que algumas dimensões peçam reforço.',                                                                                      pill: 'good' },
+      { min: 432, max: 504, title: 'Boa musculatura emocional', text: 'Você tende a apresentar boa inteligência emocional e autogestão no momento atual. Seu desafio agora é manter, refinar e não se acomodar.',                                                                 pill: 'top'  }
     ];
 
     const dimensionBands = [
-      { min: 12, max: 24, title: 'Pedindo cuidado', pill: 'care' },
-      { min: 25, max: 36, title: 'Em aquecimento', pill: 'warn' },
-      { min: 37, max: 48, title: 'Bom caminho', pill: 'good' },
-      { min: 49, max: 60, title: 'Seu ponto forte', pill: 'top' }
+      { min: 12, max: 29, title: 'Pedindo cuidado',  pill: 'care' },
+      { min: 30, max: 47, title: 'Em aquecimento',   pill: 'warn' },
+      { min: 48, max: 65, title: 'Bom caminho',      pill: 'good' },
+      { min: 66, max: 84, title: 'Seu ponto forte',  pill: 'top'  }
     ];
 
     const dimensionFeedback = {
@@ -1333,11 +1365,11 @@
 
     function getProfileData(topName, lowName, overallTitle, total) {
       const base = profileMap[topName] || profileMap['Contato comigo mesmo'];
-      const intensity = total >= 289
+      const intensity = total >= 432
         ? 'Seu radar mostra boa musculatura emocional neste momento.'
-        : total >= 217
+        : total >= 360
         ? 'Seu radar mostra uma base emocional consistente, com bons recursos já disponíveis.'
-        : total >= 145
+        : total >= 252
         ? 'Seu radar mostra recursos importantes, embora ainda em fase de reorganização.'
         : 'Seu radar mostra que este momento pede mais cuidado, treino e acolhimento consigo.';
       return {
@@ -1399,7 +1431,7 @@
       const cy = size / 2;
       const outer = size * 0.33;
       const levels = 5;
-      const maxValue = 60;
+      const maxValue = 84;
       const angleStep = (Math.PI * 2) / scores.length;
       const startAngle = -Math.PI / 2;
 
@@ -1505,7 +1537,7 @@
         <div class="radar-legend-item">
           <span class="radar-dot"></span>
           <div class="radar-legend-name">${item.name}</div>
-          <div class="radar-legend-score">${item.score}/60</div>
+          <div class="radar-legend-score">${item.score}/84</div>
         </div>
       `).join('');
       canvas.dataset.scores = JSON.stringify(scores);
@@ -1522,6 +1554,10 @@
     const alertBox = document.getElementById('alertBox');
     const resultsSection = document.getElementById('resultsSection');
     const totalQuestions = dimensions.reduce((sum, dim) => sum + dim.questions.length, 0);
+
+    let previousAnsweredCount = 0; // in-memory: tracks last known answered count for badge animation
+    const questionEls = [null];     // 1-indexed: questionEls[i] = div.question for question i
+    const questionDets = [null];    // 1-indexed: questionDets[i] = parent <details> for question i
 
     function renderForm() {
       let globalIndex = 1;
@@ -1544,10 +1580,14 @@
         dim.questions.forEach((text) => {
           const q = document.createElement('div');
           q.className = 'question';
+          q.dataset.qIndex = globalIndex;
 
-          const optionsHtml = [1,2,3,4,5].map(value => `
+          const isFirst = globalIndex === 1;
+          if (!isFirst) q.classList.add('locked');
+
+          const optionsHtml = [1,2,3,4,5,6,7].map(value => `
             <div class="option">
-              <input type="radio" id="q${globalIndex}_${value}" name="q${globalIndex}" value="${value}">
+              <input type="radio" id="q${globalIndex}_${value}" name="q${globalIndex}" value="${value}"${!isFirst ? ' disabled' : ''}>
               <label for="q${globalIndex}_${value}">${value}</label>
             </div>
           `).join('');
@@ -1555,9 +1595,12 @@
           q.innerHTML = `
             <p><strong>${globalIndex}.</strong> ${text}</p>
             <div class="options">${optionsHtml}</div>
+            <div class="lock-notice">🔒 Responda a questão anterior para liberar esta</div>
           `;
 
           questionsWrap.appendChild(q);
+          questionEls.push(q);
+          questionDets.push(details);
           globalIndex++;
         });
 
@@ -1565,6 +1608,21 @@
         details.appendChild(questionsWrap);
         form.appendChild(details);
       });
+    }
+
+    function unlockQuestion(index) {
+      if (index > totalQuestions || index < 2) return;
+      const el = questionEls[index];
+      if (!el || !el.classList.contains('locked')) return;
+      el.classList.remove('locked');
+      el.querySelectorAll('input[type="radio"]').forEach(inp => inp.disabled = false);
+      // auto-open parent accordion if closed
+      const det = questionDets[index];
+      if (det && !det.open) {
+        det.open = true;
+      }
+      // scroll the newly unlocked question into view
+      setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
     }
 
     function renderBadgeGrid(answered, previousAnswered = 0) {
@@ -1600,16 +1658,16 @@
 
     function updateProgress() {
       const answered = document.querySelectorAll('input[type="radio"]:checked').length;
-      const previousAnswered = Number(localStorage.getItem('radar_ie_ibmec_progress') || 0);
       const pct = Math.round((answered / totalQuestions) * 100);
       progressFill.style.width = `${pct}%`;
       progressText.textContent = `${answered} de ${totalQuestions} respondidas • ${pct}%`;
       progressSubtext.textContent = getProgressSubtext(answered);
       motivatorText.textContent = getProgressSubtext(answered);
       completionChip.textContent = getCompletionChip(answered);
-      renderBadgeGrid(answered, previousAnswered);
+      renderBadgeGrid(answered, previousAnsweredCount);
+      previousAnsweredCount = answered;
       updateDimensionSummaries();
-      localStorage.setItem('radar_ie_ibmec_progress', answered);
+      localStorage.setItem('radar_ie_rfb_progress', answered);
     }
 
     function getBand(score, bands) {
@@ -1673,7 +1731,7 @@
       const topNames = scores.filter(s => s.score === maxScore).map(s => s.name);
       const lowNames = scores.filter(s => s.score === minScore).map(s => s.name);
 
-      document.getElementById('totalScore').textContent = `${total}/360`;
+      document.getElementById('totalScore').textContent = `${total}/504`;
       document.getElementById('overallTitle').textContent = overall.title;
       document.getElementById('overallText').textContent = overall.text;
 
@@ -1684,8 +1742,8 @@
       const tagsBox = document.getElementById('tagsBox');
       tagsBox.innerHTML = '';
       [
-        `Melhor pontuação: ${maxScore}/60`,
-        `Menor pontuação: ${minScore}/60`,
+        `Melhor pontuação: ${maxScore}/84`,
+        `Menor pontuação: ${minScore}/84`,
         `Total respondido: 72/72`,
         `Selos liberados: ${milestoneBadges.filter(b => 72 >= b.min).length}`
       ].forEach(tag => {
@@ -1723,9 +1781,9 @@
         bar.innerHTML = `
           <div class="bar-head">
             <strong>${item.name}</strong>
-            <span>${item.score}/60 • ${band.title}</span>
+            <span>${item.score}/84 • ${band.title}</span>
           </div>
-          <div class="bar-track"><div class="bar-fill" style="width:${(item.score/60)*100}%"></div></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${(item.score/84)*100}%"></div></div>
           <div class="dimension-note">${note}</div>
         `;
         barsContainer.appendChild(bar);
@@ -1744,14 +1802,15 @@
       resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
       const payload = { answersSavedAt: new Date().toISOString(), total, scores };
-      localStorage.setItem('radar_ie_ibmec_results', JSON.stringify(payload));
+      localStorage.setItem('radar_ie_rfb_results', JSON.stringify(payload));
     }
 
     function clearAnswers() {
       if (!confirm('Deseja limpar tudo mesmo? Seu radar vai voltar para o zero emocional da página.')) return;
       document.querySelectorAll('input[type="radio"]').forEach(input => input.checked = false);
-      localStorage.removeItem('radar_ie_ibmec_answers');
-      localStorage.removeItem('radar_ie_ibmec_results');
+      localStorage.removeItem('radar_ie_rfb_answers');
+      localStorage.removeItem('radar_ie_rfb_results');
+      localStorage.setItem('radar_ie_rfb_progress', '0');
       updateProgress();
       resultsSection.style.display = 'none';
       alertBox.style.display = 'none';
@@ -1763,18 +1822,28 @@
       document.querySelectorAll('input[type="radio"]:checked').forEach(input => {
         answers[input.name] = input.value;
       });
-      localStorage.setItem('radar_ie_ibmec_answers', JSON.stringify(answers));
+      localStorage.setItem('radar_ie_rfb_answers', JSON.stringify(answers));
     }
 
     function restoreAnswers() {
-      const saved = localStorage.getItem('radar_ie_ibmec_answers');
+      const saved = localStorage.getItem('radar_ie_rfb_answers');
       if (!saved) return;
       try {
         const answers = JSON.parse(saved);
+        // find highest answered index to know how far to unlock
+        let maxAnswered = 0;
         Object.entries(answers).forEach(([name, value]) => {
           const input = document.querySelector(`input[name="${name}"][value="${value}"]`);
           if (input) input.checked = true;
+          const idx = parseInt(name.replace('q', ''));
+          if (!isNaN(idx) && idx > maxAnswered) maxAnswered = idx;
         });
+        // unlock all questions up to maxAnswered + 1 (the next pending one)
+        for (let i = 2; i <= Math.min(maxAnswered + 1, totalQuestions); i++) {
+          unlockQuestion(i);
+        }
+        // set previousAnsweredCount so restored badges don't animate as "just unlocked"
+        previousAnsweredCount = document.querySelectorAll('input[type="radio"]:checked').length;
         updateProgress();
       } catch (e) {}
     }
@@ -1785,6 +1854,8 @@
 
     document.addEventListener('change', (event) => {
       if (event.target.matches('input[type="radio"]')) {
+        const qIndex = parseInt(event.target.name.replace('q', ''));
+        unlockQuestion(qIndex + 1);
         updateProgress();
         saveAnswers();
       }
