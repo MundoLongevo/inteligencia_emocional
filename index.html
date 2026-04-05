@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radar de Inteligência Emocional e Autogestão</title>
+  <style>
+    :root {
+      --bg: #fff9f3;
+      --card: #ffffff;
+      --ink: #2f2a26;
+      --muted: #6f6258;
+      --line: #ead8c7;
+      --accent: #d97706;
+      --accent-2: #f59e0b;
+      --soft: #fff1de;
+      --good: #15803d;
+      --warn: #b45309;
+      --care: #b91c1c;
+      --shadow: 0 14px 35px rgba(95, 63, 27, 0.10);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, #fff6e8 0, transparent 35%),
+        radial-gradient(circle at top right, #fff1dc 0, transparent 30%),
+        var(--bg);
+      line-height: 1.6;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0 48px;
+    }
+
+    .hero, .card, .result-card, .mini-card, details {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 28px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -40px -40px auto;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245,158,11,0.20) 0%, rgba(245,158,11,0.02) 65%, transparent 70%);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 12px;
+      background: var(--soft);
+      color: #8a4b00;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 10px;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 3vw, 3rem);
+      max-width: 900px;
+    }
+
+    .lead {
+      max-width: 880px;
+      color: var(--muted);
+      font-size: 1.03rem;
+      margin-bottom: 0;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .mini-card {
+      padding: 14px 16px;
+      background: #fffdf9;
+    }
+
+    .mini-card strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .sticky-progress {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      margin-bottom: 12px;
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .sticky-scale {
+      position: sticky;
+      top: 84px;
+      z-index: 19;
+      margin-bottom: 18px;
+      padding: 10px 12px;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .sticky-scale-title {
+      font-size: 0.88rem;
+      color: #8a4b00;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .sticky-scale-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .scale-pill {
+      min-height: 54px;
+      border-radius: 14px;
+      border: 1px solid #f0d2a5;
+      background: #fff8eb;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+    }
+
+    .scale-pill strong {
+      font-size: 1rem;
+      line-height: 1;
+      color: #7a4300;
+      margin-bottom: 4px;
+    }
+
+    .scale-pill span {
+      font-size: 0.77rem;
+      line-height: 1.15;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: #f2e7d8;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-weight: 700;
+      color: #7a4a08;
+      white-space: nowrap;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .card {
+      padding: 24px;
+    }
+
+    .instructions ul {
+      margin: 12px 0 0 18px;
+      padding: 0;
+    }
+
+    .scale {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: #7a4a08;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid #f2d7b1;
+    }
+
+    .ip-note {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid #f0d2a5;
+      background: #fff8eb;
+      color: #7a4a08;
+      font-size: 0.95rem;
+    }
+
+    .ip-note strong {
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    details {
+      padding: 18px 18px 10px;
+    }
+
+    details + details { margin-top: 14px; }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    .summary-title {
+      display: grid;
+      gap: 5px;
+    }
+
+    .summary-title h3 {
+      font-size: 1.2rem;
+      margin: 0;
+    }
+
+    .summary-title p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .badge {
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: var(--soft);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #8a4b00;
+      white-space: nowrap;
+    }
+
+    .questions {
+      margin-top: 18px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .question {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+      background: #fffdfa;
+    }
+
+    .question p {
+      margin: 0 0 12px;
+      font-weight: 600;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(48px, 1fr));
+      gap: 8px;
+    }
+
+    .option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .option label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 1rem;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .option label small {
+      display: none;
+    }
+
+    .option input:checked + label {
+      background: linear-gradient(180deg, #fff3df, #ffe5bc);
+      border-color: #e69d35;
+      color: #7a4300;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(230,157,53,0.16);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    button {
+      appearance: none;
+      border: 0;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    button:hover { transform: translateY(-1px); }
+    .primary { background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #fff; }
+    .secondary { background: #fff6e9; color: #8a4b00; border: 1px solid #f0d2a5; }
+
+    .alert {
+      margin-top: 14px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid #f5c27b;
+      background: #fff7e8;
+      color: #8a4b00;
+      display: none;
+    }
+
+    .results {
+      display: none;
+      margin-top: 24px;
+      gap: 18px;
+    }
+
+    .result-grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: 1.2fr 0.8fr;
+    }
+
+    .result-card {
+      padding: 22px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+    }
+
+    .pill.care { background: #fee2e2; color: #991b1b; }
+    .pill.warn { background: #fff1d6; color: #9a5a00; }
+    .pill.good { background: #e5f6ea; color: #17653a; }
+    .pill.top { background: #fff5d9; color: #885200; }
+
+    .big-score {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1;
+      margin: 2px 0 8px;
+    }
+
+    .muted { color: var(--muted); }
+
+    .bars {
+      display: grid;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .bar-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      background: #fffdfa;
+    }
+
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .bar-head strong { font-size: 0.98rem; }
+
+    .bar-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: #f2e7d8;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+    }
+
+    .dimension-note {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .tag-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .tag {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #fff7e8;
+      color: #8a4b00;
+      border: 1px solid #f0d2a5;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .quote {
+      padding: 16px 18px;
+      border-left: 5px solid var(--accent-2);
+      background: #fff8eb;
+      border-radius: 14px;
+      color: #765745;
+      font-style: italic;
+      margin-top: 12px;
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      padding: 16px 18px;
+      border: 1px dashed #d7b998;
+      border-radius: 16px;
+      background: #fffaf2;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .progress-top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .progress-subtext {
+      grid-column: 1 / -1;
+      color: #8a4b00;
+      font-weight: 700;
+      font-size: 0.93rem;
+      background: #fff7ea;
+      border: 1px solid #f0d2a5;
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .gamify-card {
+      padding: 18px;
+      margin-bottom: 18px;
+      background: linear-gradient(180deg, #fffdf9, #fff8ee);
+    }
+
+    .gamify-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .gamify-header h2 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .completion-chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #fff5d9;
+      border: 1px solid #efd39a;
+      color: #8a5200;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .motivator-box {
+      border: 1px solid #f0d2a5;
+      background: #fff8eb;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .motivator-kicker {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #9a5a00;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .motivator-text {
+      font-size: 1rem;
+      color: #5f4b3d;
+      font-weight: 700;
+    }
+
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    .unlock-badge {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px;
+      background: #fffdfa;
+      min-height: 108px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .unlock-badge.is-unlocked {
+      background: linear-gradient(180deg, #fff8e5, #fff1cd);
+      border-color: #e8b457;
+      box-shadow: 0 10px 22px rgba(230,157,53,0.14);
+    }
+
+    .unlock-badge-icon {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .unlock-badge strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+      color: #62422b;
+    }
+
+    .unlock-badge span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.35;
+    }
+
+    .unlock-badge em {
+      display: inline-block;
+      margin-top: 7px;
+      font-style: normal;
+      font-weight: 800;
+      font-size: 0.78rem;
+      color: #9a5a00;
+    }
+
+
+    .unlock-badge {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .unlock-badge::after {
+      content: "";
+      position: absolute;
+      inset: -40% auto auto -30%;
+      width: 60%;
+      height: 180%;
+      transform: rotate(22deg) translateX(-220%);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .unlock-badge.is-unlocked::after {
+      opacity: 1;
+      animation: shineSweep 2.8s ease-in-out infinite;
+    }
+
+    .unlock-badge.just-unlocked {
+      animation: badgePop 0.75s cubic-bezier(.2,.9,.2,1.15);
+    }
+
+    .profile-card {
+      padding: 0;
+      overflow: hidden;
+      background: linear-gradient(145deg, #fffdf8 0%, #fff4df 100%);
+    }
+
+    .profile-hero {
+      padding: 24px 22px 18px;
+      border-bottom: 1px solid #efd7b6;
+      background:
+        radial-gradient(circle at top right, rgba(245,158,11,0.18), transparent 35%),
+        linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,248,235,0.95));
+    }
+
+    .profile-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,245,217,0.95);
+      border: 1px solid #efd39a;
+      color: #8a5200;
+      font-weight: 800;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+    }
+
+    .profile-title {
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      margin-bottom: 8px;
+    }
+
+    .profile-subtitle {
+      color: #6b594c;
+      max-width: 760px;
+      margin: 0;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+      padding: 20px 22px 22px;
+    }
+
+    .profile-panel {
+      border: 1px solid rgba(234,216,199,0.95);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.78);
+      padding: 16px;
+      box-shadow: 0 10px 24px rgba(95, 63, 27, 0.07);
+    }
+
+    .profile-panel h3 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    .profile-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .profile-list li + li {
+      margin-top: 8px;
+    }
+
+    .profile-mini {
+      display: grid;
+      gap: 10px;
+    }
+
+    .profile-stat {
+      border-radius: 16px;
+      padding: 14px;
+      background: #fff9ef;
+      border: 1px solid #f0d7b0;
+    }
+
+    .profile-stat strong {
+      display: block;
+      font-size: 0.85rem;
+      color: #8a5200;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .profile-stat span {
+      display: block;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #5a4332;
+    }
+
+    .profile-signature {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #e7c89b;
+      font-size: 0.92rem;
+      color: #745a46;
+    }
+
+
+    .radar-card {
+      overflow: hidden;
+    }
+
+    .radar-wrap {
+      display: grid;
+      grid-template-columns: minmax(280px, 560px) 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .radar-canvas-box {
+      background: linear-gradient(180deg, #fffdf9, #fff8ee);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 14px;
+    }
+
+    .radar-canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .radar-legend {
+      display: grid;
+      gap: 10px;
+    }
+
+    .radar-legend-item {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #fffdfa;
+    }
+
+    .radar-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #f59e0b, #d97706);
+      box-shadow: 0 0 0 3px rgba(245,158,11,0.18);
+    }
+
+    .radar-legend-name {
+      font-weight: 700;
+      color: #5a4332;
+      line-height: 1.3;
+    }
+
+    .radar-legend-score {
+      font-weight: 800;
+      color: #8a5200;
+      white-space: nowrap;
+    }
+
+    @keyframes badgePop {
+      0% { transform: scale(0.92) translateY(10px); box-shadow: 0 0 0 rgba(0,0,0,0); }
+      45% { transform: scale(1.04) translateY(-4px); box-shadow: 0 18px 32px rgba(230,157,53,0.18); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    @keyframes shineSweep {
+      0% { transform: rotate(22deg) translateX(-220%); }
+      55% { transform: rotate(22deg) translateX(330%); }
+      100% { transform: rotate(22deg) translateX(330%); }
+    }
+
+    @media (max-width: 860px) {
+      .result-grid { grid-template-columns: 1fr; }
+      .profile-grid { grid-template-columns: 1fr; }
+      .radar-wrap { grid-template-columns: 1fr; }
+      .sticky-progress { grid-template-columns: 1fr; }
+      .progress-top { grid-template-columns: 1fr; }
+      .progress-text { text-align: right; }
+      .sticky-scale { top: 140px; }
+    }
+
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 14px, 1120px); padding-top: 14px; }
+      .hero, .card, .result-card, details { padding: 16px; }
+      .meta { grid-template-columns: 1fr; }
+      .summary-title h3 { font-size: 1.04rem; }
+      .summary-title p { font-size: 0.92rem; }
+      .badge { font-size: 0.78rem; padding: 6px 9px; }
+      .question { padding: 12px; }
+      .question p { font-size: 0.96rem; }
+      .options { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+      .option label { min-height: 50px; font-size: 0.98rem; }
+      .sticky-progress { top: 8px; padding: 12px 14px; }
+      .sticky-scale { top: 120px; padding: 10px; }
+      .sticky-scale-title { font-size: 0.8rem; }
+      .scale-pill { min-height: 52px; padding: 5px 4px; }
+      .scale-pill strong { font-size: 0.95rem; }
+      .scale-pill span { font-size: 0.68rem; }
+      .actions { flex-direction: column; }
+      .gamify-card { padding: 14px; }
+      .badge-grid { grid-template-columns: 1fr 1fr; }
+      .unlock-badge { min-height: 96px; padding: 10px; }
+      button { width: 100%; }
+      .progress-text { text-align: left; font-size: 0.92rem; }
+      .progress-subtext { font-size: 0.88rem; }
+    }
+
+    @media print {
+      .sticky-progress, .sticky-scale, .actions { display: none !important; }
+      body { background: #fff; }
+      .hero, .card, .result-card, details { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">IBMEC • Disciplina Inteligência Emocional e Autogestão • Prof. Ricardo de Faria Barros</div>
+      <h1>Radar de Inteligência Emocional e Autogestão</h1>
+      <p class="lead">
+        Uma autoavaliação pedagógica, inspirada em Reuven Bar-On e adaptada pelo professor Ricardo, para ajudar você a observar como anda sua inteligência emocional no trabalho, na liderança, nas relações, nas decisões e na vida em geral. Sem pose, sem floreio corporativo e sem precisar fingir que está tudo ótimo.
+      </p>
+      <div class="meta">
+        <div class="mini-card">
+          <strong>O que é</strong>
+          Uma fotografia do momento atual. Não é laudo, nem sentença, nem passaporte para virar monge do varejo.
+        </div>
+        <div class="mini-card">
+          <strong>Como responder</strong>
+          Com sinceridade. Não responda como quem quer impressionar o LinkedIn. Responda como quem quer se conhecer melhor.
+        </div>
+        <div class="mini-card">
+          <strong>Escala</strong>
+          1 = Quase nunca • 2 = Poucas vezes • 3 = Raramente • 4 = Muitas vezes • 5 = Quase sempre
+        </div>
+      </div>
+      <div class="ip-note">
+        <strong>Uso restrito ao contexto da aula.</strong><br>
+        Este material tem finalidade exclusivamente didática e integra o conteúdo da disciplina no IBMEC. Os alunos não devem repassar, publicar, copiar ou redistribuir este instrumento sem autorização expressa do Prof. Ricardo de Faria Barros. O uso é restrito ao contexto da aula e à reflexão individual do estudante.
+      </div>
+    </section>
+
+    <div class="sticky-progress">
+      <div class="progress-top">
+        <div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+        <div class="progress-text" id="progressText">0 de 72 respondidas</div>
+        <div class="progress-subtext" id="progressSubtext">Começou bem. Responda com sinceridade e siga no seu ritmo. Seu radar aguenta verdades honestas.</div>
+      </div>
+    </div>
+
+    <div class="sticky-scale" aria-label="Legenda fixa da pontuação">
+      <div class="sticky-scale-title">Legenda fixa da escala para facilitar sua escolha no celular e no computador</div>
+      <div class="sticky-scale-grid">
+        <div class="scale-pill"><strong>1</strong><span>Quase nunca</span></div>
+        <div class="scale-pill"><strong>2</strong><span>Poucas vezes</span></div>
+        <div class="scale-pill"><strong>3</strong><span>Raramente</span></div>
+        <div class="scale-pill"><strong>4</strong><span>Muitas vezes</span></div>
+        <div class="scale-pill"><strong>5</strong><span>Quase sempre</span></div>
+      </div>
+    </div>
+
+    <section class="card gamify-card">
+      <div class="gamify-header">
+        <h2>Selos de percurso e pequenos empurrões de coragem</h2>
+        <div class="completion-chip" id="completionChip">Você ainda está aquecendo o motor</div>
+      </div>
+      <div class="motivator-box">
+        <div class="motivator-kicker">Mensagem do percurso</div>
+        <div class="motivator-text" id="motivatorText">Vai no passo possível. O importante aqui não é parecer equilibrado. É responder com verdade.</div>
+      </div>
+      <div class="badge-grid" id="badgeGrid"></div>
+    </section>
+
+    <section class="card instructions">
+      <h2>Como funciona</h2>
+      <p class="muted">São 72 itens, divididos em 6 dimensões. Ao final, você verá:</p>
+      <ul>
+        <li>sua pontuação total</li>
+        <li>o nível geral em que você se encontra hoje</li>
+        <li>a pontuação de cada dimensão</li>
+        <li>qual ficou mais forte</li>
+        <li>qual ficou pedindo mais treino</li>
+      </ul>
+      <div class="scale">
+        <div class="chip">1 • Quase nunca</div>
+        <div class="chip">2 • Poucas vezes</div>
+        <div class="chip">3 • Raramente</div>
+        <div class="chip">4 • Muitas vezes</div>
+        <div class="chip">5 • Quase sempre</div>
+      </div>
+    </section>
+
+    <form id="assessmentForm" class="grid" novalidate></form>
+
+    <section class="card">
+      <h2>Calcular resultado</h2>
+      <p class="muted">Seu emocional não é bagunça. Às vezes ele só está sem legenda. Quando terminar, clique em calcular.</p>
+      <div class="actions">
+        <button type="button" class="primary" id="calculateBtn">Calcular meu radar</button>
+        <button type="button" class="secondary" id="clearBtn">Limpar respostas</button>
+        <button type="button" class="secondary" id="printBtn">Imprimir ou salvar em PDF</button>
+      </div>
+      <div class="alert" id="alertBox"></div>
+    </section>
+
+    <section class="results grid" id="resultsSection">
+      <div class="result-grid">
+        <article class="result-card">
+          <span class="pill" id="overallPill">Resultado geral</span>
+          <h2>Seu retrato emocional do momento</h2>
+          <div class="big-score" id="totalScore">0/360</div>
+          <p class="muted" id="overallTitle"></p>
+          <p id="overallText"></p>
+          <div class="tag-group" id="tagsBox"></div>
+          <div class="quote" id="humorPhrase"></div>
+        </article>
+
+        <article class="result-card">
+          <h2>Destaques do seu radar</h2>
+          <div id="topDimensionBox"></div>
+          <div style="height: 12px"></div>
+          <div id="lowDimensionBox"></div>
+        </article>
+      </div>
+
+      <article class="result-card">
+        <h2>Pontuação por dimensão</h2>
+        <div class="bars" id="barsContainer"></div>
+      </article>
+
+
+      <article class="result-card radar-card">
+        <h2>Gráfico radar visual</h2>
+        <div class="radar-wrap">
+          <div class="radar-canvas-box">
+            <canvas id="radarCanvas" class="radar-canvas" width="640" height="640" aria-label="Gráfico radar das seis dimensões"></canvas>
+          </div>
+          <div>
+            <p class="muted">Aqui está seu mapa visual das seis dimensões. Quanto mais perto da borda, maior a pontuação naquela área. O ideal não é virar super-herói em tudo de uma vez, mas enxergar onde você já tem lastro e onde vale treinar mais.</p>
+            <div class="radar-legend" id="radarLegend"></div>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="result-card profile-card">
+        <div class="profile-hero">
+          <div class="profile-kicker">✨ Perfil do momento</div>
+          <h2 class="profile-title" id="profileTitle">Seu perfil vai aparecer aqui</h2>
+          <p class="profile-subtitle" id="profileSubtitle"></p>
+        </div>
+        <div class="profile-grid">
+          <div class="profile-panel">
+            <h3>Como você tende a aparecer no mundo</h3>
+            <div id="profileDescription" class="muted"></div>
+            <div class="tag-group" id="profileTags"></div>
+            <div class="profile-signature" id="profileSignature"></div>
+          </div>
+          <div class="profile-mini">
+            <div class="profile-stat">
+              <strong>Sua força principal</strong>
+              <span id="profileTopDimension"></span>
+            </div>
+            <div class="profile-stat">
+              <strong>Área pedindo treino</strong>
+              <span id="profileLowDimension"></span>
+            </div>
+            <div class="profile-stat">
+              <strong>Tom geral do momento</strong>
+              <span id="profileOverallBand"></span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="result-card">
+        <h2>Próximos passos de treino</h2>
+        <div id="nextSteps"></div>
+        <div class="footer-note">
+          <strong>Importante:</strong> esta autoavaliação é um instrumento pedagógico de reflexão e desenvolvimento pessoal, inspirado em dimensões da inteligência emocional e adaptado para uso educacional. Ela não substitui avaliação psicológica, diagnóstico clínico ou processo terapêutico.<br><br>
+          <strong>Propriedade intelectual e uso em aula:</strong> este material pertence ao Prof. Ricardo de Faria Barros e foi preparado para uso exclusivo no contexto da disciplina do IBMEC. Não deve ser repassado, publicado, copiado ou redistribuído sem autorização expressa do professor.
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <script>
+    const dimensions = [
+      {
+        id: 'd1',
+        name: 'Contato comigo mesmo',
+        subtitle: 'O quanto você se percebe por dentro antes de sair reagindo por fora.',
+        questions: [
+          'Eu percebo com certa rapidez quando alguma situação mexe comigo no trabalho.',
+          'Antes de tomar uma decisão importante, eu noto se estou agindo por medo, pressa, raiva ou convicção.',
+          'Depois de um conflito, eu consigo entender o que realmente me incomodou.',
+          'Quando sou contrariado por cliente, chefe, colega ou familiar, eu consigo notar meu estado emocional antes de reagir.',
+          'Eu sei dizer com alguma clareza o que estou sentindo, sem ficar só no “tá tudo bem” ou “tá tudo ruim”.',
+          'Eu percebo sinais do meu corpo quando estou entrando em estresse, como tensão, cansaço, aperto ou agitação.',
+          'Eu conheço situações que me drenam e situações que me fortalecem.',
+          'Eu consigo diferenciar quando estou apenas cansado e quando estou realmente desmotivado.',
+          'Eu percebo quando meu ego foi ferido e isso está influenciando minha reação.',
+          'Eu reconheço quando preciso de pausa, em vez de insistir no automático.',
+          'Eu tenho certa clareza sobre o que é importante para mim na carreira e na vida.',
+          'Eu consigo admitir para mim mesmo quando estou fora do eixo, sem transformar isso em drama.'
+        ]
+      },
+      {
+        id: 'd2',
+        name: 'Expressão de si com integridade',
+        subtitle: 'O quanto você consegue se posicionar com firmeza, clareza e respeito.',
+        questions: [
+          'Eu consigo dizer “não” sem grosseria e sem culpa exagerada.',
+          'Quando preciso, eu peço ajuda antes de me afundar em silêncio.',
+          'Eu consigo dar feedback sem humilhar, esmagar ou ironizar.',
+          'Em reuniões, eu consigo discordar sem ser agressivo.',
+          'Quando lidero ou coordeno algo, procuro deixar expectativas claras.',
+          'Eu consigo dizer o que preciso, sem esperar que o outro adivinhe.',
+          'Em situações tensas de atendimento, varejo, negociação ou serviço, consigo me posicionar sem perder o respeito.',
+          'Eu evito prometer o que não vou conseguir entregar só para agradar na hora.',
+          'Quando algo me machuca, eu tendo mais a conversar do que a punir com silêncio.',
+          'Eu consigo negociar prazo, prioridade ou limite antes de explodir.',
+          'Eu defendo uma ideia sem precisar vencer no grito.',
+          'Quando erro, eu consigo reconhecer o erro com clareza.'
+        ]
+      },
+      {
+        id: 'd3',
+        name: 'Leitura do outro e qualidade do vínculo',
+        subtitle: 'O quanto você consegue perceber o outro e construir relações que não azedam o ambiente.',
+        questions: [
+          'Eu percebo quando alguém está quieto por insegurança, cansaço ou desconforto, e não apenas por desinteresse.',
+          'Eu consigo adaptar meu jeito de falar conforme a pessoa ou o contexto.',
+          'Eu levo em conta o impacto do meu humor e do meu tom sobre a equipe ou sobre quem convive comigo.',
+          'Eu escuto sem ficar preparando defesa o tempo inteiro.',
+          'Eu noto sinais de esgotamento ou tensão em pessoas próximas no trabalho, na família ou no grupo.',
+          'Em negociações e negócios, eu tento entender também a pressão que a outra parte está vivendo.',
+          'Eu evito piadas que diminuem, constrangem ou colocam alguém para baixo.',
+          'Eu consigo celebrar a conquista dos outros sem me sentir diminuído por isso.',
+          'Em esportes, grupos, projetos ou competições, eu sei competir sem envenenar o clima.',
+          'Antes de concluir que alguém “fez por mal”, eu tento checar melhor.',
+          'Eu contribuo para um ambiente em que as pessoas se sintam razoavelmente seguras para falar.',
+          'Eu consigo discordar de alguém sem destruir o vínculo.'
+        ]
+      },
+      {
+        id: 'd4',
+        name: 'Regulação sob pressão e coping',
+        subtitle: 'O quanto você se organiza quando a vida aperta e o trabalho esquenta.',
+        questions: [
+          'Quando surge uma urgência, eu consigo priorizar em vez de entrar logo em pânico.',
+          'Quando fico com raiva, eu tento esperar o suficiente para responder melhor.',
+          'Sob pressão, eu procuro esclarecer o problema em vez de imaginar logo o pior cenário.',
+          'Quando a situação foge do ideal, eu tento separar o que está sob meu controle e o que não está.',
+          'Eu tenho pelo menos duas maneiras saudáveis de me recompor sem fugir da responsabilidade.',
+          'Depois de um dia muito ruim, eu evito descarregar automaticamente nos outros.',
+          'Em conflito, eu tento não mandar mensagem ou tomar decisão no calor do momento.',
+          'Quando percebo sobrecarga, eu tento renegociar antes de explodir.',
+          'Quando preciso, eu busco apoio em vez de bancar o herói exausto.',
+          'Depois de uma crítica, frustração ou tropeço, eu consigo voltar ao funcionamento com algum equilíbrio.',
+          'Eu lido com tensão social, política, esportiva ou profissional sem perder totalmente o centro.',
+          'Quando algo me estressa, eu tento enfrentar o problema com estratégia, e não só com desabafo.'
+        ]
+      },
+      {
+        id: 'd5',
+        name: 'Adaptação inteligente à realidade',
+        subtitle: 'O quanto você consegue ler a vida como ela é e ajustar a rota com maturidade.',
+        questions: [
+          'Quando os fatos mostram que o plano inicial não funcionou, eu consigo rever o caminho.',
+          'Eu consigo mudar de opinião diante de boas evidências.',
+          'Eu costumo diferenciar melhor intuição, emoção e fato.',
+          'Diante de um problema, eu tento olhar o processo e não só procurar culpados.',
+          'Em negócios, mercado, atendimento ou varejo, eu procuro ler o contexto antes de decidir.',
+          'Eu consigo adaptar minha comunicação para públicos diferentes.',
+          'Quando o cenário muda, eu tento aprender e me ajustar, em vez de só reclamar do que perdeu.',
+          'Eu consigo ver oportunidade sem fingir que o risco não existe.',
+          'Quando a vida pessoal muda o jogo, eu tento reorganizar o plano em vez de insistir cegamente no antigo.',
+          'Eu faço perguntas antes de tirar conclusões rápidas demais.',
+          'Quando alguém age de forma estranha, eu tento investigar mais do que adivinhar.',
+          'Eu consigo transformar parte dos meus tropeços em aprendizado prático.'
+        ]
+      },
+      {
+        id: 'd6',
+        name: 'Humor geral e energia emocional',
+        subtitle: 'O quanto sua presença leva mais vida, esperança e lucidez do que peso, azedume e desistência.',
+        questions: [
+          'Mesmo em dias difíceis, eu ainda consigo enxergar alguma possibilidade de movimento.',
+          'Eu consigo reconhecer pequenas vitórias, em vez de viver só no que faltou.',
+          'Eu não passo o tempo inteiro no modo reclamação.',
+          'Minha presença costuma ajudar mais o ambiente do que pesar ainda mais sobre ele.',
+          'Eu mantenho algum interesse por aprender, criar, ler, conversar, praticar esporte, cultura ou projetos.',
+          'Em momentos de crise, eu consigo encorajar sem vender ilusão.',
+          'Eu preservo senso de humor sem virar deboche destrutivo.',
+          'Depois de uma fase ruim, eu consigo recuperar esperança aos poucos.',
+          'Eu valorizo o que está funcionando, sem negar o que precisa mudar.',
+          'Eu consigo descansar ou me divertir sem culpa o tempo inteiro.',
+          'Minha presença tende a trazer mais lucidez do que drama.',
+          'Eu cultivo fontes de energia fora do trabalho que me ajudam a não viver no osso.'
+        ]
+      }
+    ];
+
+    const overallBands = [
+      { min: 72, max: 144, title: 'Modo sobrevivência', text: 'Talvez você esteja vivendo mais no improviso emocional do que na autogestão. O momento pede cuidado, treino e mais gentileza consigo.', pill: 'care' },
+      { min: 145, max: 216, title: 'Em reorganização', text: 'Você já tem recursos importantes, mas ainda oscila bastante. Há muito potencial, e ele pode crescer com prática e consciência.', pill: 'warn' },
+      { min: 217, max: 288, title: 'Boa base emocional', text: 'Você já demonstra repertório funcional em várias áreas. Há consistência, ainda que algumas dimensões peçam reforço.', pill: 'good' },
+      { min: 289, max: 360, title: 'Boa musculatura emocional', text: 'Você tende a apresentar boa inteligência emocional e autogestão no momento atual. Seu desafio agora é manter, refinar e não se acomodar.', pill: 'top' }
+    ];
+
+    const dimensionBands = [
+      { min: 12, max: 24, title: 'Pedindo cuidado', pill: 'care' },
+      { min: 25, max: 36, title: 'Em aquecimento', pill: 'warn' },
+      { min: 37, max: 48, title: 'Bom caminho', pill: 'good' },
+      { min: 49, max: 60, title: 'Seu ponto forte', pill: 'top' }
+    ];
+
+    const dimensionFeedback = {
+      'Contato comigo mesmo': {
+        care: 'Você pode estar vivendo muito no automático. Às vezes sente muita coisa, mas nomeia pouco. E o que não é percebido por dentro costuma sair desorganizado por fora.',
+        warn: 'Você já percebe algumas emoções, gatilhos e sinais internos, mas ainda se perde em momentos de pressão. É como ter bússola, mas nem sempre olhar para ela.',
+        good: 'Você já demonstra boa leitura de si. Isso ajuda em decisões, relações e autocontrole. Há mais clareza interna do que confusão.',
+        top: 'Você tende a se perceber com bastante lucidez. Isso aumenta sua capacidade de escolha, reduz reatividade e fortalece sua autogestão.'
+      },
+      'Expressão de si com integridade': {
+        care: 'Talvez você esteja engolindo demais, explodindo demais ou os dois em sequência. Seu posicionamento pode estar oscilando entre silêncio sofrido e reação atravessada.',
+        warn: 'Você já consegue se posicionar em alguns contextos, mas ainda vacila quando há conflito, autoridade, culpa ou medo de desagradar.',
+        good: 'Você tende a se expressar com mais clareza e respeito. Já consegue colocar limites, fazer pedidos e sustentar conversas mais difíceis.',
+        top: 'Sua comunicação tende a ser madura, firme e honesta. Você consegue se posicionar sem precisar ferir para existir.'
+      },
+      'Leitura do outro e qualidade do vínculo': {
+        care: 'Talvez você esteja lendo pouco o outro ou reagindo demais a interpretações precipitadas. Isso pode gerar ruído, desgaste e vínculos azedados.',
+        warn: 'Você já percebe parte do clima e das emoções alheias, mas ainda escorrega em julgamentos rápidos, defesas automáticas ou falta de escuta.',
+        good: 'Você mostra boa capacidade de empatia, convivência e preservação do vínculo. Isso ajuda muito em equipe, liderança, amizade e vida social.',
+        top: 'Você tende a construir relações mais limpas, seguras e maduras. Sua presença relacional costuma gerar confiança, não tensão gratuita.'
+      },
+      'Regulação sob pressão e coping': {
+        care: 'Quando a pressão sobe, você pode estar perdendo muito do eixo. Há risco de reatividade, esgotamento e enfrentamento pouco estratégico.',
+        warn: 'Você já tem alguns recursos para se recompor, mas ainda oscila bastante em situações de urgência, conflito ou sobrecarga.',
+        good: 'Você mostra repertório razoável de autorregulação e coping. Consegue enfrentar melhor tensão, frustração e cobrança sem virar refém delas.',
+        top: 'Você tende a responder à pressão com mais estratégia do que desespero. Seu coping parece mais maduro, e isso protege sua saúde mental e fortalece sua resiliência.'
+      },
+      'Adaptação inteligente à realidade': {
+        care: 'Talvez você esteja preso demais à primeira impressão, ao plano inicial ou ao impulso de achar culpados. Pode estar faltando flexibilidade e leitura mais realista.',
+        warn: 'Você já mostra alguma abertura para ajustar rota, mas ainda se apega demais a certezas, interpretações ou jeitos antigos de resolver problemas.',
+        good: 'Você já apresenta boa flexibilidade, leitura de contexto e capacidade de rever caminhos com mais maturidade.',
+        top: 'Você tende a ler a realidade com mais equilíbrio, adaptar-se melhor e transformar problemas em ação inteligente. Isso é ouro em liderança, negócios e carreira.'
+      },
+      'Humor geral e energia emocional': {
+        care: 'Sua energia emocional pode estar baixa, pesada ou muito capturada por cansaço, descrença e azedume. É uma área que pede oxigênio.',
+        warn: 'Você ainda oscila entre presença construtiva e desânimo. Em alguns momentos acende o ambiente; em outros, apaga junto com ele.',
+        good: 'Você já demonstra boa capacidade de sustentar esperança, senso de humor e vitalidade sem negar os problemas.',
+        top: 'Sua energia tende a ser construtiva. Você costuma levar mais presença, esperança e lucidez do que peso emocional para os ambientes.'
+      }
+    };
+
+    const humorousPhrases = [
+      'Autoconhecimento não resolve tudo, mas evita muito vexame interno.',
+      'Nem todo silêncio é paz. Às vezes é raiva sentada elegantemente.',
+      'Toda pessoa madura já foi um caos sem planilha.',
+      'Quem se conhece melhor costuma sofrer menos na imaginação.',
+      'Seu ponto fraco não é sentença. É agenda de treino.',
+      'Resiliência não é aguentar tudo. É não se perder de si toda vez.'
+    ];
+
+    const milestoneBadges = [
+      { min: 12, icon: '🌱', title: 'Saiu do zero', text: 'Você já passou do aquecimento. O radar começou a falar.', unlockedText: 'Primeiro selo liberado. O início já ficou para trás.' },
+      { min: 24, icon: '🧭', title: 'Bússola ligada', text: 'Você já atravessou um bom trecho sem se perder.', unlockedText: 'Você já respondeu o bastante para enxergar tendência.' },
+      { min: 36, icon: '⚙️', title: 'Meio do caminho', text: 'Metade concluída. Seu emocional já não está mais no escuro.', unlockedText: 'Você cruzou a metade. Nada mal para quem topou se olhar de verdade.' },
+      { min: 48, icon: '🔥', title: 'Fôlego de maratona', text: 'A constância apareceu. Seu radar está pegando corpo.', unlockedText: 'Você manteve o ritmo. Isso também é autogestão.' },
+      { min: 60, icon: '🏅', title: 'Reta final', text: 'Está quase lá. Seu futuro eu já agradece por não ter desistido.', unlockedText: 'Você está chegando na curva final com honra emocional.' },
+      { min: 72, icon: '👑', title: 'Radar concluído', text: 'Página vencida. Agora é hora de descobrir o desenho do seu momento.', unlockedText: 'Parabéns. Você fechou o percurso e liberou o selo máximo do radar.' }
+    ];
+
+    function getProgressSubtext(answered) {
+      if (answered === 0) return 'Começou bem. Responda com sinceridade e siga no seu ritmo. Seu radar aguenta verdades honestas.';
+      if (answered < 12) return 'Bom começo. Não precisa correr. Só não vale terceirizar suas respostas para a versão socialmente aceitável de você.';
+      if (answered < 24) return 'Você já embalou. O importante aqui não é gabaritar virtudes. É reconhecer como você realmente funciona.';
+      if (answered < 36) return 'Ótimo. Seu retrato já começou a ganhar contorno. Continue, que a parte mais reveladora costuma vir no meio.';
+      if (answered < 48) return 'Você já passou da metade. Seu emocional está sendo visto com mais nitidez. Não abandone a investigação agora.';
+      if (answered < 60) return 'Reta bem encaminhada. Falta pouco para o radar mostrar onde você está forte e onde vale treinar mais.';
+      if (answered < 72) return 'Último trecho. Respire, marque com calma e feche isso bonito. Seu resultado vai agradecer a honestidade.';
+      return 'Missão cumprida. Seu radar está completo. Agora vale descobrir seus destaques, suas áreas de treino e seus selos de percurso.';
+    }
+
+    function getCompletionChip(answered) {
+      if (answered === 72) return 'Todos os itens respondidos. Selo máximo liberado.';
+      if (answered >= 60) return 'Você já está na reta final do percurso';
+      if (answered >= 36) return 'Você entrou no trecho mais revelador do radar';
+      if (answered >= 12) return 'Você já saiu do aquecimento';
+      return 'Você ainda está aquecendo o motor';
+    }
+
+    const nextStepTips = {
+      'Contato comigo mesmo': [
+        'Faça uma pausa curta por dia para se perguntar: o que estou sentindo, o que disparou isso e o que esse estado está tentando dirigir em mim.',
+        'Nomeie emoções com mais precisão. Nem tudo é só estresse. Às vezes é frustração, medo, vergonha ou cansaço vestido de braveza.',
+        'Observe seu corpo em dias de tensão. Ele costuma avisar antes da sua agenda admitir.'
+      ],
+      'Expressão de si com integridade': [
+        'Treine frases curtas de assertividade, como: preciso alinhar melhor, não consigo nesse prazo, posso ajudar assim e não daquele jeito.',
+        'Evite o combo clássico de engolir tudo e depois explodir como se fosse fogos de réveillon emocional.',
+        'Quando discordar, foque no tema, não em ferir a pessoa.'
+      ],
+      'Leitura do outro e qualidade do vínculo': [
+        'Antes de concluir que foi má vontade, investigue se houve cansaço, medo, ruído ou contexto ruim.',
+        'Em reuniões, pratique escuta real: ouça para entender, não só para preparar contra-ataque.',
+        'Use sua presença para baixar a temperatura do ambiente, não para acender incêndio em papel molhado.'
+      ],
+      'Regulação sob pressão e coping': [
+        'Em momentos de tensão, separe três colunas mentais: o que depende de mim, o que posso negociar e o que não controlo agora.',
+        'Evite mandar mensagem importante no auge da raiva. Sua versão de 15 minutos depois costuma escrever melhor.',
+        'Monte um pequeno kit de coping: pausa curta, respiração, pedir ajuda, reorganizar prioridade e checar fato antes de catastrofizar.'
+      ],
+      'Adaptação inteligente à realidade': [
+        'Diante de problemas, pergunte menos “quem errou?” e mais “que processo favoreceu isso?”.',
+        'Treine revisar rota sem viver isso como humilhação pessoal. Mudar de caminho não é trair a própria dignidade.',
+        'Procure dados, contexto e sinais antes de decidir no impulso.'
+      ],
+      'Humor geral e energia emocional': [
+        'Proteja pequenas fontes de energia fora do trabalho: conversa boa, leitura, cultura, esporte, fé, silêncio ou descanso de verdade.',
+        'Valorize pequenas vitórias sem negar o que ainda precisa ser ajustado.',
+        'Senso de humor ajuda muito. Só não confunda isso com deboche que desgasta o ambiente.'
+      ]
+    };
+
+
+    const profileMap = {
+      'Contato comigo mesmo': {
+        emoji: '🪞',
+        title: 'Observador de si',
+        summary: 'Você tende a funcionar melhor quando escuta o próprio mundo interno antes de sair distribuindo reação pelo ambiente.',
+        strengths: ['percepção mais refinada do que sente', 'boa chance de decidir com mais consciência', 'capacidade de reconhecer gatilhos antes que eles comandem a cena'],
+        caution: 'Seu próximo salto costuma vir quando essa lucidez interna também ganha voz e posicionamento.'
+      },
+      'Expressão de si com integridade': {
+        emoji: '🗣️',
+        title: 'Comunicador com coluna',
+        summary: 'Você tende a agregar valor quando transforma emoção em fala clara, limite saudável e posicionamento respeitoso.',
+        strengths: ['mais firmeza para dizer o que precisa', 'capacidade de alinhar expectativa sem tanta enrolação', 'boa chance de evitar ruídos por omissão ou explosão'],
+        caution: 'Seu desafio é continuar firme sem endurecer demais ou querer vencer toda conversa no braço simbólico.'
+      },
+      'Leitura do outro e qualidade do vínculo': {
+        emoji: '🤝',
+        title: 'Tecedor de vínculos',
+        summary: 'Você tende a funcionar bem em ambientes em que escuta, clima relacional e preservação do vínculo fazem diferença real.',
+        strengths: ['boa leitura do impacto das relações', 'mais facilidade para gerar confiança', 'capacidade de discordar sem rasgar a ponte inteira'],
+        caution: 'Seu próximo cuidado é não transformar empatia em excesso de concessão ou em cansaço relacional.'
+      },
+      'Regulação sob pressão e coping': {
+        emoji: '🛟',
+        title: 'Piloto de tempestade',
+        summary: 'Você tende a render melhor quando a pressão sobe, porque consegue buscar estratégia antes de virar refém do impulso.',
+        strengths: ['mais chance de priorizar em vez de entrar em pane', 'uso melhor do coping em situações tensas', 'capacidade de se recompor sem largar o volante'],
+        caution: 'Seu crescimento agora é lembrar que resiliência não é bancar tudo sozinho nem viver em modo herói exausto.'
+      },
+      'Adaptação inteligente à realidade': {
+        emoji: '🧠',
+        title: 'Leitor de cenários',
+        summary: 'Você tende a agregar muito quando a situação pede leitura de contexto, ajuste de rota e solução menos teatral de problemas.',
+        strengths: ['boa flexibilidade para rever caminhos', 'mais atenção a fatos, processos e contexto', 'capacidade de transformar tropeço em aprendizado prático'],
+        caution: 'Seu próximo passo é não deixar a análise virar excesso de controle ou demora para agir.'
+      },
+      'Humor geral e energia emocional': {
+        emoji: '🌤️',
+        title: 'Propulsor de ânimo lúcido',
+        summary: 'Você tende a levar para os ambientes uma energia que mistura esperança prática, senso de humor e presença menos azeda.',
+        strengths: ['mais capacidade de manter movimento em fases difíceis', 'presença que pode encorajar sem vender ilusão', 'boa chance de recuperar fôlego depois de dias pesados'],
+        caution: 'Seu cuidado é não virar animador oficial da firma e esquecer de cuidar da própria bateria.'
+      }
+    };
+
+    function getUnlockedBadges(answered) {
+      return milestoneBadges.filter(b => answered >= b.min).length;
+    }
+
+    function getProfileData(topName, lowName, overallTitle, total) {
+      const base = profileMap[topName] || profileMap['Contato comigo mesmo'];
+      const intensity = total >= 289
+        ? 'Seu radar mostra boa musculatura emocional neste momento.'
+        : total >= 217
+        ? 'Seu radar mostra uma base emocional consistente, com bons recursos já disponíveis.'
+        : total >= 145
+        ? 'Seu radar mostra recursos importantes, embora ainda em fase de reorganização.'
+        : 'Seu radar mostra que este momento pede mais cuidado, treino e acolhimento consigo.';
+      return {
+        title: `${base.emoji} ${base.title}`,
+        subtitle: `${intensity} O tom geral ficou em ${overallTitle.toLowerCase()}, com destaque para ${topName.toLowerCase()}.`,
+        description: `
+          <p>${base.summary}</p>
+          <p>${base.caution}</p>
+        `,
+        strengths: base.strengths,
+        signature: `No momento, sua combinação principal junta <strong>${topName}</strong> como ponto mais forte e <strong>${lowName}</strong> como área pedindo mais treino. É um retrato vivo, não uma etiqueta definitiva.`
+      };
+    }
+
+    function renderProfileCard(topNames, lowNames, overallTitle, total) {
+      const topName = topNames[0];
+      const lowName = lowNames[0];
+      const profile = getProfileData(topName, lowName, overallTitle, total);
+
+      document.getElementById('profileTitle').textContent = profile.title;
+      document.getElementById('profileSubtitle').textContent = profile.subtitle;
+      document.getElementById('profileDescription').innerHTML = profile.description;
+      document.getElementById('profileTopDimension').textContent = topNames.join(' • ');
+      document.getElementById('profileLowDimension').textContent = lowNames.join(' • ');
+      document.getElementById('profileOverallBand').textContent = overallTitle;
+      document.getElementById('profileSignature').innerHTML = profile.signature;
+
+      const tags = [
+        `Selos liberados: ${getUnlockedBadges(totalQuestions)}`,
+        `Força central: ${topName}`,
+        `Treino prioritário: ${lowName}`
+      ];
+      const profileTags = document.getElementById('profileTags');
+      profileTags.innerHTML = tags.map(tag => `<span class="tag">${tag}</span>`).join('');
+      const list = document.createElement('ul');
+      list.className = 'profile-list';
+      list.innerHTML = profile.strengths.map(item => `<li>${item}</li>`).join('');
+      document.getElementById('profileDescription').appendChild(list);
+    }
+
+
+
+    function drawRadarChart(scores) {
+      const canvas = document.getElementById('radarCanvas');
+      const legend = document.getElementById('radarLegend');
+      if (!canvas || !scores || !scores.length) return;
+      const ctx = canvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+      const cssSize = Math.min(640, canvas.parentElement ? canvas.parentElement.clientWidth - 8 : 640);
+      const size = Math.max(320, cssSize);
+      canvas.style.width = size + 'px';
+      canvas.style.height = size + 'px';
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, size, size);
+
+      const cx = size / 2;
+      const cy = size / 2;
+      const outer = size * 0.33;
+      const levels = 5;
+      const maxValue = 60;
+      const angleStep = (Math.PI * 2) / scores.length;
+      const startAngle = -Math.PI / 2;
+
+      function pointFor(index, value) {
+        const ratio = value / maxValue;
+        const angle = startAngle + angleStep * index;
+        return {
+          x: cx + Math.cos(angle) * outer * ratio,
+          y: cy + Math.sin(angle) * outer * ratio
+        };
+      }
+
+      // grid levels
+      for (let level = 1; level <= levels; level++) {
+        const radius = outer * (level / levels);
+        ctx.beginPath();
+        scores.forEach((_, i) => {
+          const angle = startAngle + angleStep * i;
+          const x = cx + Math.cos(angle) * radius;
+          const y = cy + Math.sin(angle) * radius;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.closePath();
+        ctx.strokeStyle = level === levels ? '#dec4a7' : '#ecdccc';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.fillStyle = '#9a7b60';
+        ctx.font = `${Math.max(11, size * 0.022)}px Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText(String(Math.round((maxValue / levels) * level)), cx, cy - radius - 6);
+      }
+
+      // axes and labels
+      scores.forEach((item, i) => {
+        const angle = startAngle + angleStep * i;
+        const x = cx + Math.cos(angle) * outer;
+        const y = cy + Math.sin(angle) * outer;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(x, y);
+        ctx.strokeStyle = '#ead8c7';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        const labelRadius = outer + 28;
+        const lx = cx + Math.cos(angle) * labelRadius;
+        const ly = cy + Math.sin(angle) * labelRadius;
+        ctx.fillStyle = '#5f4b3d';
+        ctx.font = `700 ${Math.max(11, size * 0.023)}px Inter, sans-serif`;
+        ctx.textAlign = Math.cos(angle) > 0.2 ? 'left' : Math.cos(angle) < -0.2 ? 'right' : 'center';
+
+        const words = item.name.replace(' e ', ' / ').split(' ');
+        const lines = [];
+        let line = '';
+        const maxChars = size < 420 ? 13 : 18;
+        for (const word of words) {
+          if ((line + ' ' + word).trim().length > maxChars) {
+            lines.push(line.trim());
+            line = word;
+          } else {
+            line += ' ' + word;
+          }
+        }
+        if (line.trim()) lines.push(line.trim());
+        lines.slice(0,3).forEach((ln, idx) => {
+          ctx.fillText(ln, lx, ly + idx * 14);
+        });
+      });
+
+      // data polygon
+      ctx.beginPath();
+      scores.forEach((item, i) => {
+        const p = pointFor(i, item.score);
+        if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(217, 119, 6, 0.22)';
+      ctx.strokeStyle = '#d97706';
+      ctx.lineWidth = 3;
+      ctx.fill();
+      ctx.stroke();
+
+      // points
+      scores.forEach((item, i) => {
+        const p = pointFor(i, item.score);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
+        ctx.fillStyle = '#f59e0b';
+        ctx.fill();
+        ctx.strokeStyle = '#fff9f3';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      });
+
+      // center dot
+      ctx.beginPath();
+      ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+      ctx.fillStyle = '#8a5200';
+      ctx.fill();
+
+      legend.innerHTML = scores.map(item => `
+        <div class="radar-legend-item">
+          <span class="radar-dot"></span>
+          <div class="radar-legend-name">${item.name}</div>
+          <div class="radar-legend-score">${item.score}/60</div>
+        </div>
+      `).join('');
+      canvas.dataset.scores = JSON.stringify(scores);
+    }
+
+
+    const form = document.getElementById('assessmentForm');
+    const progressFill = document.getElementById('progressFill');
+    const progressText = document.getElementById('progressText');
+    const progressSubtext = document.getElementById('progressSubtext');
+    const motivatorText = document.getElementById('motivatorText');
+    const badgeGrid = document.getElementById('badgeGrid');
+    const completionChip = document.getElementById('completionChip');
+    const alertBox = document.getElementById('alertBox');
+    const resultsSection = document.getElementById('resultsSection');
+    const totalQuestions = dimensions.reduce((sum, dim) => sum + dim.questions.length, 0);
+
+    function renderForm() {
+      let globalIndex = 1;
+      dimensions.forEach((dim, dimIndex) => {
+        const details = document.createElement('details');
+        details.open = dimIndex === 0;
+
+        const summary = document.createElement('summary');
+        summary.innerHTML = `
+          <div class="summary-title">
+            <h3>${dimIndex + 1}. ${dim.name}</h3>
+            <p>${dim.subtitle}</p>
+          </div>
+          <span class="badge" id="summaryBadge_${dim.id}">0/12 respondidas</span>
+        `;
+
+        const questionsWrap = document.createElement('div');
+        questionsWrap.className = 'questions';
+
+        dim.questions.forEach((text) => {
+          const q = document.createElement('div');
+          q.className = 'question';
+
+          const optionsHtml = [1,2,3,4,5].map(value => `
+            <div class="option">
+              <input type="radio" id="q${globalIndex}_${value}" name="q${globalIndex}" value="${value}">
+              <label for="q${globalIndex}_${value}">${value}</label>
+            </div>
+          `).join('');
+
+          q.innerHTML = `
+            <p><strong>${globalIndex}.</strong> ${text}</p>
+            <div class="options">${optionsHtml}</div>
+          `;
+
+          questionsWrap.appendChild(q);
+          globalIndex++;
+        });
+
+        details.appendChild(summary);
+        details.appendChild(questionsWrap);
+        form.appendChild(details);
+      });
+    }
+
+    function renderBadgeGrid(answered, previousAnswered = 0) {
+      badgeGrid.innerHTML = milestoneBadges.map(badge => {
+        const unlocked = answered >= badge.min;
+        const justUnlocked = unlocked && previousAnswered < badge.min;
+        return `
+          <div class="unlock-badge ${unlocked ? 'is-unlocked' : ''} ${justUnlocked ? 'just-unlocked' : ''}">
+            <div class="unlock-badge-icon">${badge.icon}</div>
+            <strong>${badge.title}</strong>
+            <span>${unlocked ? badge.unlockedText : badge.text}</span>
+            <em>${unlocked ? 'Selo liberado' : `Libera em ${badge.min} respostas`}</em>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateDimensionSummaries() {
+      let globalIndex = 1;
+      dimensions.forEach((dim) => {
+        let answered = 0;
+        dim.questions.forEach(() => {
+          const checked = document.querySelector(`input[name="q${globalIndex}"]:checked`);
+          if (checked) answered++;
+          globalIndex++;
+        });
+        const badge = document.getElementById(`summaryBadge_${dim.id}`);
+        if (badge) {
+          badge.textContent = answered === 12 ? 'Dimensão concluída ✓' : `${answered}/12 respondidas`;
+        }
+      });
+    }
+
+    function updateProgress() {
+      const answered = document.querySelectorAll('input[type="radio"]:checked').length;
+      const previousAnswered = Number(localStorage.getItem('radar_ie_ibmec_progress') || 0);
+      const pct = Math.round((answered / totalQuestions) * 100);
+      progressFill.style.width = `${pct}%`;
+      progressText.textContent = `${answered} de ${totalQuestions} respondidas • ${pct}%`;
+      progressSubtext.textContent = getProgressSubtext(answered);
+      motivatorText.textContent = getProgressSubtext(answered);
+      completionChip.textContent = getCompletionChip(answered);
+      renderBadgeGrid(answered, previousAnswered);
+      updateDimensionSummaries();
+      localStorage.setItem('radar_ie_ibmec_progress', answered);
+    }
+
+    function getBand(score, bands) {
+      return bands.find(b => score >= b.min && score <= b.max);
+    }
+
+    function feedbackKeyFromPill(pill) {
+      if (pill === 'care') return 'care';
+      if (pill === 'warn') return 'warn';
+      if (pill === 'good') return 'good';
+      return 'top';
+    }
+
+    function calculateScores() {
+      const scores = [];
+      let globalIndex = 1;
+      let missing = [];
+
+      dimensions.forEach((dim) => {
+        let sum = 0;
+        dim.questions.forEach(() => {
+          const checked = document.querySelector(`input[name="q${globalIndex}"]:checked`);
+          if (!checked) missing.push(globalIndex);
+          else sum += Number(checked.value);
+          globalIndex++;
+        });
+        scores.push({ name: dim.name, score: sum });
+      });
+
+      return { scores, missing };
+    }
+
+    function makeListText(names, type) {
+      if (names.length === 1) {
+        return type === 'top'
+          ? `Sua dimensão mais forte foi <strong>${names[0]}</strong>. Isso sugere que, hoje, você tende a responder melhor justamente nessa área. É uma espécie de músculo emocional mais treinado.`
+          : `Sua menor pontuação apareceu em <strong>${names[0]}</strong>. Não é motivo para vergonha. É sinal de caminho. Toda pessoa tem uma área em que o emocional ainda tropeça mais.`;
+      }
+      const formatted = names.map(n => `<strong>${n}</strong>`).join(', ');
+      return type === 'top'
+        ? `Pódio dividido. Duas ou mais dimensões empataram no topo: ${formatted}. Boa notícia: você não está apoiado em uma força só.`
+        : `Zona de atenção compartilhada. Duas ou mais dimensões ficaram entre as mais baixas: ${formatted}. Nada de pânico. Isso só mostra que seu próximo ciclo de desenvolvimento precisa ser um pouco mais amplo.`;
+    }
+
+    function renderResults() {
+      const { scores, missing } = calculateScores();
+
+      if (missing.length) {
+        alertBox.style.display = 'block';
+        alertBox.innerHTML = `Faltam <strong>${missing.length}</strong> respostas. Dê uma olhada com carinho antes de calcular. O teste não exige perfeição, mas exige que você marque tudo.`;
+        resultsSection.style.display = 'none';
+        return;
+      }
+
+      alertBox.style.display = 'none';
+      const total = scores.reduce((sum, item) => sum + item.score, 0);
+      const overall = getBand(total, overallBands);
+
+      const maxScore = Math.max(...scores.map(s => s.score));
+      const minScore = Math.min(...scores.map(s => s.score));
+      const topNames = scores.filter(s => s.score === maxScore).map(s => s.name);
+      const lowNames = scores.filter(s => s.score === minScore).map(s => s.name);
+
+      document.getElementById('totalScore').textContent = `${total}/360`;
+      document.getElementById('overallTitle').textContent = overall.title;
+      document.getElementById('overallText').textContent = overall.text;
+
+      const overallPill = document.getElementById('overallPill');
+      overallPill.className = `pill ${overall.pill}`;
+      overallPill.textContent = 'Resultado geral';
+
+      const tagsBox = document.getElementById('tagsBox');
+      tagsBox.innerHTML = '';
+      [
+        `Melhor pontuação: ${maxScore}/60`,
+        `Menor pontuação: ${minScore}/60`,
+        `Total respondido: 72/72`,
+        `Selos liberados: ${milestoneBadges.filter(b => 72 >= b.min).length}`
+      ].forEach(tag => {
+        const span = document.createElement('span');
+        span.className = 'tag';
+        span.textContent = tag;
+        tagsBox.appendChild(span);
+      });
+
+      document.getElementById('humorPhrase').textContent = humorousPhrases[Math.floor(Math.random() * humorousPhrases.length)];
+
+      const topBox = document.getElementById('topDimensionBox');
+      topBox.innerHTML = `
+        <span class="pill top">Seu ponto mais forte no momento</span>
+        <p>${makeListText(topNames, 'top')}</p>
+      `;
+
+      const lowBox = document.getElementById('lowDimensionBox');
+      lowBox.innerHTML = `
+        <span class="pill warn">A dimensão pedindo mais academia emocional</span>
+        <p>${makeListText(lowNames, 'low')}</p>
+      `;
+
+      renderProfileCard(topNames, lowNames, overall.title, total);
+      drawRadarChart(scores);
+
+      const barsContainer = document.getElementById('barsContainer');
+      barsContainer.innerHTML = '';
+      scores.forEach(item => {
+        const band = getBand(item.score, dimensionBands);
+        const key = feedbackKeyFromPill(band.pill);
+        const note = dimensionFeedback[item.name][key];
+        const bar = document.createElement('div');
+        bar.className = 'bar-card';
+        bar.innerHTML = `
+          <div class="bar-head">
+            <strong>${item.name}</strong>
+            <span>${item.score}/60 • ${band.title}</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${(item.score/60)*100}%"></div></div>
+          <div class="dimension-note">${note}</div>
+        `;
+        barsContainer.appendChild(bar);
+      });
+
+      const lowestForTips = lowNames.map(name => nextStepTips[name]).flat().slice(0, 6);
+      const nextSteps = document.getElementById('nextSteps');
+      nextSteps.innerHTML = `
+        <p class="muted">Seu resultado não define quem você é. Ele apenas mostra como você tende a funcionar hoje. E isso é uma ótima notícia, porque o que pode ser observado também pode ser treinado, refinado e amadurecido.</p>
+        <ul>
+          ${lowestForTips.map(tip => `<li>${tip}</li>`).join('')}
+        </ul>
+      `;
+
+      resultsSection.style.display = 'grid';
+      resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      const payload = { answersSavedAt: new Date().toISOString(), total, scores };
+      localStorage.setItem('radar_ie_ibmec_results', JSON.stringify(payload));
+    }
+
+    function clearAnswers() {
+      if (!confirm('Deseja limpar tudo mesmo? Seu radar vai voltar para o zero emocional da página.')) return;
+      document.querySelectorAll('input[type="radio"]').forEach(input => input.checked = false);
+      localStorage.removeItem('radar_ie_ibmec_answers');
+      localStorage.removeItem('radar_ie_ibmec_results');
+      updateProgress();
+      resultsSection.style.display = 'none';
+      alertBox.style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function saveAnswers() {
+      const answers = {};
+      document.querySelectorAll('input[type="radio"]:checked').forEach(input => {
+        answers[input.name] = input.value;
+      });
+      localStorage.setItem('radar_ie_ibmec_answers', JSON.stringify(answers));
+    }
+
+    function restoreAnswers() {
+      const saved = localStorage.getItem('radar_ie_ibmec_answers');
+      if (!saved) return;
+      try {
+        const answers = JSON.parse(saved);
+        Object.entries(answers).forEach(([name, value]) => {
+          const input = document.querySelector(`input[name="${name}"][value="${value}"]`);
+          if (input) input.checked = true;
+        });
+        updateProgress();
+      } catch (e) {}
+    }
+
+    renderForm();
+    restoreAnswers();
+    updateProgress();
+
+    document.addEventListener('change', (event) => {
+      if (event.target.matches('input[type="radio"]')) {
+        updateProgress();
+        saveAnswers();
+      }
+    });
+
+    document.getElementById('calculateBtn').addEventListener('click', renderResults);
+    document.getElementById('clearBtn').addEventListener('click', clearAnswers);
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+    window.addEventListener('resize', () => {
+      const canvas = document.getElementById('radarCanvas');
+      if (canvas && canvas.dataset.scores) {
+        try {
+          drawRadarChart(JSON.parse(canvas.dataset.scores));
+        } catch (e) {}
+      }
+    });
+  </script>
+</body>
+</html>
